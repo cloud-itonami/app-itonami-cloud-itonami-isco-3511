@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-351-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3511",
+  "ontologySha256": "59399db178e0675218f5df7370a7409e8b65bc103f64c2980313f36c095a25b7",
+  "ontologyMetadataSha256": "5ae22c9a7a9cd49ef85c2258fbdca2b1a5c30ba61db35158429c11d1f44f22c6",
+  "sdkTreeSha256": "f60a659870ad20adb82ba3b1e8f2a5a8ef2773ba8f4823fa4cfa227a3cd509ef",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9e4231afd4350d024e7904ad4d99a0d2a6f0300709ce83c9213a6c57d7423c29"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "58f87465e4e681fb8bac2592955c3e7e4109ca829449c6e027ff0e4fe8b8bc35"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8dd6a24d558dc895eff60acad3e0673abd8a6f3c26d9d5cb59220706749ee3f0"
+    },
+    {
+      "path": "sdk/ontology/actions/assignTechnicianToIncident.ts",
+      "sha256": "63019ccad8e8999ea28e43724717f2922eea49299acaabf55f9e3b96135bbf56"
+    },
+    {
+      "path": "sdk/ontology/actions/generateAdvisoryRecord.ts",
+      "sha256": "3e7b20f3ea4277744db27a0117a457559d38d3928f9a3bf4475aaf2bd8492f57"
+    },
+    {
+      "path": "sdk/ontology/actions/governAdvisoryDecision.ts",
+      "sha256": "c6c68d72f348eec6c4ea4f15320126ab4482805d1eacfb8afc213990d69a2535"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeIncidentTicket.ts",
+      "sha256": "960a88c2c6feb1b6368fd3b840cafb0cb5df6d317ad5871c66f426db8b73eed9"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "cdb1bf9184524569df1318d66f0c92c831637d51c034e0d3c7bb4c8368e1c156"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6c7c725f6facf4eb43de11dd3a0f8028d5a761a9ceb1aaa1f8453c45e67f9b15"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "50bb245fe88c7e0026efc683730705bbe66459289d84a4d7a3a827dc596278a9"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvisoryRecord.ts",
+      "sha256": "a97c2d7c96b61791d167b884a8b98387d86bc1c2f11cf296cf68666fbd7c5bd8"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "c012c8e914eb9c429526fcabd36740329ff5ecc170605c7cc2c0a9ace08dac87"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "5f04c84302007d4aba3d662037c56329a1b34e30309882b00fc636a8d03ed370"
+    },
+    {
+      "path": "sdk/ontology/objects/IncidentTicket.ts",
+      "sha256": "b1d1b28f5c3e9a8cd83c8d1331531abdb10747bc5628f31a9ce373d50a703f48"
+    },
+    {
+      "path": "sdk/ontology/objects/SystemRegistry.ts",
+      "sha256": "9232b4c72090d605c94cc8b2d0ace35c34bf085be4cf5e0db45786fbddfb606c"
+    },
+    {
+      "path": "sdk/ontology/objects/TechnicianProfile.ts",
+      "sha256": "075ef0921dda8cb899ddb1680b1b1459df8575c04a8d77f65e20f7aa4212de0b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
