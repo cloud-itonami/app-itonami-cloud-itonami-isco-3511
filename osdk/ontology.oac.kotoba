@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3511
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ictoperationsisco3511.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3511")
+  (:iri-base "https://itonami.cloud/ns/ict-operations-isco-3511#")
+
+  (class :ict-operations-isco-3511/IncidentTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-operations-isco-3511/DomainGovernedArtifact])
+    (:primary-key :ict-operations-isco-3511/entityId)
+    (:required [:ict-operations-isco-3511/entityId :ict-operations-isco-3511/ticketCode :ict-operations-isco-3511/severityLevel :ict-operations-isco-3511/reportedAt :ict-operations-isco-3511/slaCeilingMinutes :ict-operations-isco-3511/isOpen])
+    (:invariant "proposedResponseMinutes <= registeredSlaCeiling")
+    (:meaning "Hard invariant enforcing that proposed response-time-minutes never exceed the system's registered SLA ceiling."))
+
+  (class :ict-operations-isco-3511/TechnicianProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-operations-isco-3511/DomainGovernedArtifact])
+    (:primary-key :ict-operations-isco-3511/entityId)
+    (:required [:ict-operations-isco-3511/entityId :ict-operations-isco-3511/displayName :ict-operations-isco-3511/certificationSet :ict-operations-isco-3511/identityHash :ict-operations-isco-3511/activeSince :ict-operations-isco-3511/isAvailable])
+    (:invariant "technicianCertificationSet ⊇ systemRequiredCertifications")
+    (:meaning "Hard invariant enforcing that the responding technician's certifications are a superset of the system's required certifications."))
+
+  (class :ict-operations-isco-3511/SystemRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-operations-isco-3511/DomainGovernedArtifact])
+    (:primary-key :ict-operations-isco-3511/entityId)
+    (:required [:ict-operations-isco-3511/entityId :ict-operations-isco-3511/systemName :ict-operations-isco-3511/requiredCertifications :ict-operations-isco-3511/registeredSlaCeiling :ict-operations-isco-3511/lastAuditedAt :ict-operations-isco-3511/isCompliant])
+    (:invariant "humanApprovalRequired == true ⇒ decisionOutcome ∈ {commit, hold} ∧ isApproved == true")
+    (:meaning "S-form gate requiring human-approval interrupt before any commit decision is finalized."))
+
+  (class :ict-operations-isco-3511/AdvisoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-operations-isco-3511/DomainGovernedArtifact])
+    (:primary-key :ict-operations-isco-3511/entityId)
+    (:required [:ict-operations-isco-3511/entityId :ict-operations-isco-3511/proposedResponseMinutes :ict-operations-isco-3511/recommendedTechnicianId :ict-operations-isco-3511/confidenceScore :ict-operations-isco-3511/generatedAt :ict-operations-isco-3511/isApproved])
+    (:invariant "isImmutable == true ⇒ no mutation actions permitted on this entity")
+    (:meaning "S-form invariant guaranteeing that sealed audit ledger entries cannot be modified or deleted."))
+
+  (class :ict-operations-isco-3511/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-operations-isco-3511/DomainGovernedArtifact])
+    (:primary-key :ict-operations-isco-3511/entityId)
+    (:required [:ict-operations-isco-3511/entityId :ict-operations-isco-3511/decisionOutcome :ict-operations-isco-3511/rationale :ict-operations-isco-3511/decidedAt :ict-operations-isco-3511/humanApprovalRequired :ict-operations-isco-3511/auditLedgerRef])
+    (:invariant "stateGraphTransitions ⊆ {intake, advise, govern, decide, commit, hold}")
+    (:meaning "Orchestration concept modeling the langgraph StateGraph pipeline: intake → advise → govern → decide → commit/hold."))
+
+  (class :ict-operations-isco-3511/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-operations-isco-3511/DomainGovernedArtifact])
+    (:primary-key :ict-operations-isco-3511/entityId)
+    (:required [:ict-operations-isco-3511/entityId :ict-operations-isco-3511/actionRef :ict-operations-isco-3511/actorIdentityHash :ict-operations-isco-3511/recordedAt :ict-operations-isco-3511/isImmutable :ict-operations-isco-3511/checksum])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable append-only record in the audit ledger for traceability."))
+
+  (relation :ict-operations-isco-3511/incidentAssignedToTechnician
+    (:from :ict-operations-isco-3511/IncidentTicket)
+    (:to :ict-operations-isco-3511/TechnicianProfile)
+    (:foreign-key :ict-operations-isco-3511/entityId))
+
+  (relation :ict-operations-isco-3511/incidentBelongsToSystem
+    (:from :ict-operations-isco-3511/IncidentTicket)
+    (:to :ict-operations-isco-3511/SystemRegistry)
+    (:foreign-key :ict-operations-isco-3511/entityId))
+
+  (relation :ict-operations-isco-3511/advisoryForIncident
+    (:from :ict-operations-isco-3511/AdvisoryRecord)
+    (:to :ict-operations-isco-3511/IncidentTicket)
+    (:foreign-key :ict-operations-isco-3511/entityId))
+
+  (relation :ict-operations-isco-3511/governanceDecisionForAdvisory
+    (:from :ict-operations-isco-3511/GovernanceDecision)
+    (:to :ict-operations-isco-3511/AdvisoryRecord)
+    (:foreign-key :ict-operations-isco-3511/entityId))
+
+  (relation :ict-operations-isco-3511/auditEntryForDecision
+    (:from :ict-operations-isco-3511/AuditLedgerEntry)
+    (:to :ict-operations-isco-3511/GovernanceDecision)
+    (:foreign-key :ict-operations-isco-3511/entityId))
+
+  (action :ict-operations-isco-3511/intake-incident-ticket
+    (:target :ict-operations-isco-3511/IncidentTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new incident ticket from an incoming ICT operations report, validating severity and SLA ceiling."))
+
+  (action :ict-operations-isco-3511/assign-technician-to-incident
+    (:target :ict-operations-isco-3511/IncidentTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a certified technician to an open incident, enforcing certification superset coverage."))
+
+  (action :ict-operations-isco-3511/generate-advisory-record
+    (:target :ict-operations-isco-3511/AdvisoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce an advisory from the langgraph advise node, computing proposed response time and technician recommendation."))
+
+  (action :ict-operations-isco-3511/govern-advisory-decision
+    (:target :ict-operations-isco-3511/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the governor node to produce a commit or hold decision, with optional human-approval interrupt."))
+
+  (action :ict-operations-isco-3511/seal-audit-ledger-entry
+    (:target :ict-operations-isco-3511/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compute checksum and mark an audit ledger entry as immutable for compliance traceability."))
+
+)
