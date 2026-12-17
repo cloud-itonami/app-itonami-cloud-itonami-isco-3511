@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TechnicianProfile } from './TechnicianProfile.js';
-import type { SystemRegistry } from './SystemRegistry.js';
-import type { AdvisoryRecord } from './AdvisoryRecord.js';
+import type { Isco3511ConceptNode } from './Isco3511ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IncidentTicket {
+export namespace Isco3511CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOpen'
-    | 'reportedAt'
-    | 'severityLevel'
-    | 'slaCeilingMinutes'
-    | 'ticketCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advisories: $SingleLinkAccessor<AdvisoryRecord>;
-    readonly assignedTechnician: TechnicianProfile.ObjectSet;
-    readonly relatedSystem: SystemRegistry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3511ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace IncidentTicket {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace IncidentTicket {
     /**
      *   property status: active
      *
-     *   display name: 'IsOpen'
+     *   display name: 'MappingRelation'
      */
-    readonly isOpen: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlaCeilingMinutes'
+     *   display name: 'TargetConceptCode'
      */
-    readonly slaCeilingMinutes: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TicketCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly ticketCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace IncidentTicket {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IncidentTicket, IncidentTicket.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3511CrosswalkEdge, Isco3511CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IncidentTicket.Props = keyof IncidentTicket.Props,
-  > = $Osdk.Instance<IncidentTicket, OPTIONS, K>;
+    K extends keyof Isco3511CrosswalkEdge.Props = keyof Isco3511CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3511CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IncidentTicket.Props = keyof IncidentTicket.Props,
+    K extends keyof Isco3511CrosswalkEdge.Props = keyof Isco3511CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IncidentTicket extends $ObjectTypeDefinition {
+export interface Isco3511CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IncidentTicket';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3511CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IncidentTicket.ObjectSet;
-    props: IncidentTicket.Props;
-    linksType: IncidentTicket.Links;
-    strictProps: IncidentTicket.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'IncidentTicket';
-    description: 'An ICT operations incident requiring technician response, tracked against SLA ceilings.';
-    displayName: 'Incident Ticket';
+    objectSet: Isco3511CrosswalkEdge.ObjectSet;
+    props: Isco3511CrosswalkEdge.Props;
+    linksType: Isco3511CrosswalkEdge.Links;
+    strictProps: Isco3511CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3511CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3511 concepts to external registries.';
+    displayName: 'ISCO-3511 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface IncidentTicket extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisories: $ObjectMetadata.Link<AdvisoryRecord, false>;
-      assignedTechnician: $ObjectMetadata.Link<TechnicianProfile, true>;
-      relatedSystem: $ObjectMetadata.Link<SystemRegistry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3511ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface IncidentTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface IncidentTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOpen'
+       *   display name: 'MappingRelation'
        */
-      isOpen: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlaCeilingMinutes'
+       *   display name: 'TargetConceptCode'
        */
-      slaCeilingMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TicketCode'
+       *   display name: 'TargetSchemeCode'
        */
-      ticketCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface IncidentTicket extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.IncidentTicket';
+    rid: 'ri.Isco3511CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IncidentTicket = {
+export const Isco3511CrosswalkEdge = {
   type: 'object',
-  apiName: 'IncidentTicket',
+  apiName: 'Isco3511CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IncidentTicket',
+    rid: 'ri.Isco3511CrosswalkEdge',
   },
-} satisfies IncidentTicket & { internalDoNotUseMetadata: { rid: string } } as IncidentTicket;
+} satisfies Isco3511CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3511CrosswalkEdge;
